@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "data/raw/pcbs_book2498.pdf",
+      "bytes": 10476067,
+      "sha256": "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57"
+    },
+    {
+      "path": "data/raw/pcbs_book2460.pdf",
+      "bytes": 6425075,
+      "sha256": "c4ef93006dd8c33c53b7c68e0be25d00c40d6b393707b998b175ce65ba01f7bf"
+    },
+    {
+      "path": "data/processed/osm_study.gpkg",
+      "bytes": 146526208,
+      "sha256": "ec7e9be1c646df2fd2ed7b13e176cf5e4602f1d31921873fd2c69c9d0969a5d8"
+    }
+  ]
+}

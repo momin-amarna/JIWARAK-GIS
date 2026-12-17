@@ -1,0 +1,113 @@
+{
+  "sha256": "9d1277d62387af6f76abe43d2c3ebca0bf238f4c766eba01424d7915cafac1ed",
+  "rows": [
+    {
+      "id": "pcbs-2498-81",
+      "dataset": "pcbs_documents_core",
+      "title": "التعداد العام 2017: المؤشرات الرئيسية حسب نوع التجمع",
+      "publisher": "Palestinian Central Bureau of Statistics",
+      "heading": "أنواع التجمعات السكانية",
+      "page": 81,
+      "sha256": "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf#page=81",
+      "excerpt": "يقسّم التقرير التجمّعات السكانية إلى حضر وريف ومخيمات. يتبع التجمع الحضري بلدية محلية بغض النظر عن حجم السكان بموجب معايير وزارة الحكم المحلي. يدير التجمع الريفي مجلس محلي ويستوفي شروط التصنيف الريفي. يشير المخيم إلى تجمع تديره الأونروا.",
+      "topics": [
+        "انواع التجمع",
+        "صنف",
+        "تصنيف التجمع",
+        "حضري",
+        "ريفي",
+        "ريف",
+        "مخيم",
+        "الحضر"
+      ],
+      "excerpt_type": "تلخيص عربي لصفحة المصدر"
+    },
+    {
+      "id": "pcbs-2460-178",
+      "dataset": "pcbs_documents_core",
+      "title": "التعداد العام 2017: النتائج التفصيلية لمحافظة رام الله والبيرة",
+      "publisher": "Palestinian Central Bureau of Statistics",
+      "heading": "مفهوم تعداد السكان",
+      "page": 178,
+      "sha256": "c4ef93006dd8c33c53b7c68e0be25d00c40d6b393707b998b175ce65ba01f7bf",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2460.pdf#page=178",
+      "excerpt": "يعرّف التقرير تعداد السكان بأنه عملية تخطيط وجمع وتجميع وتقييم ونشر وتحليل البيانات السكانية والاقتصادية والاجتماعية على أصغر مستوى جغرافي وفي وقت محدّد.",
+      "topics": [
+        "تعريف التعداد",
+        "ما هو التعداد",
+        "مفهوم التعداد",
+        "كيف عرف",
+        "يعرف التعداد",
+        "شو التعداد"
+      ],
+      "excerpt_type": "تلخيص عربي لصفحة المصدر"
+    },
+    {
+      "id": "pcbs-2460-192",
+      "dataset": "pcbs_documents_core",
+      "title": "التعداد العام 2017: النتائج التفصيلية لمحافظة رام الله والبيرة",
+      "publisher": "Palestinian Central Bureau of Statistics",
+      "heading": "بطالة محافظة رام الله والبيرة في تعداد 2017",
+      "page": 192,
+      "sha256": "c4ef93006dd8c33c53b7c68e0be25d00c40d6b393707b998b175ce65ba01f7bf",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2460.pdf#page=192",
+      "excerpt": "بلغت البطالة وفق نتائج تعداد 2017 في محافظة رام الله والبيرة 8.5% بين الفلسطينيين النشطين اقتصاديًا بعمر 15 سنة فأكثر، وعددهم 99,016. بلغ عدد العاطلين عن العمل ضمن هذه الفئة 8,436.",
+      "topics": [
+        "البطالة",
+        "العاطلين",
+        "متعطل",
+        "العمالة",
+        "اقتصاديا",
+        "عاطل"
+      ],
+      "excerpt_type": "تلخيص عربي لصفحة المصدر"
+    },
+    {
+      "id": "wb-89370-43",
+      "dataset": "pcbs_documents_core",
+      "page": 43,
+      "title": "Area C and the Future of the Palestinian Economy",
+      "publisher": "World Bank · Orhan Niksic, Nur Nasser Eddin, Massimiliano Cali",
+      "version": "World Bank Studies, 2014 · DOI 10.1596/978-1-4648-0193-8",
+      "licence": "CC BY 3.0 IGO · https://creativecommons.org/licenses/by/3.0/igo/",
+      "url": "https://documents1.worldbank.org/curated/en/257131468140639464/pdf/Area-C-and-the-future-of-the-Palestinian-economy.pdf#page=43",
+      "heading": "خطط التوسع العمراني في المنطقة ج",
+      "excerpt": "وصفت دراسة البنك الدولي لعام 2014 مخططات جزئية حدّدت نطاق التوسع لبعض تجمعات المنطقة ج، وأشارت إلى أن غالبية القرى التي تناولتها لم تكن لديها خطط من هذا النوع. هذه خلاصة عربية للدراسة التاريخية، أعدها عقارك ويتحمل مسؤوليتها، ولم يعتمدها البنك الدولي.",
+      "topics": [
+        "مخططات التوسع",
+        "التوسع العمراني",
+        "توسع عمراني",
+        "التخطيط العمراني",
+        "التخطيط الحضري",
+        "مخططات جزئية",
+        "مخططات هيكلية",
+        "مخطط جزئي"
+      ],
+      "excerpt_type": "تلخيص عربي لصفحة المصدر"
+    },
+    {
+      "id": "mof-p507514-4",
+      "dataset": "pcbs_documents_core",
+      "page": 4,
+      "title": "Second Real Estate Registration Project (RERP II) — Stakeholder Engagement Plan",
+      "publisher": "وزارة المالية الفلسطينية · منشور في مستودع وثائق البنك الدولي",
+      "version": "P507514 · نسخة التفاوض، 21 مايو 2025",
+      "licence": "استشهاد أكاديمي وخلاصة واقعية · https://www.worldbank.org/ext/en/legal/terms-conditions/reproduction-and-use",
+      "url": "https://documents1.worldbank.org/curated/en/099052225065079533/pdf/P507514-f8ca1b82-6b46-468c-921e-5a9b13c7b3c7.pdf#page=4",
+      "heading": "هدف مشروع التسجيل العقاري الثاني",
+      "excerpt": "تصف نسخة التفاوض لمشروع التسجيل العقاري الثاني مواصلة التسجيل المنهجي للعقارات في منطقتي أ وب في الضفة الغربية وتحسين خدمات التسجيل والمعاملات العقارية. الصفحة توثق هدف المشروع وقت نشرها.",
+      "topics": [
+        "التسجيل العقاري الثاني",
+        "مشروع التسجيل العقاري",
+        "التسجيل المنهجي للعقارات",
+        "التسجيل المنهجي للاراضي",
+        "المشروع العقاري الثاني",
+        "rerp ii",
+        "p507514"
+      ],
+      "excerpt_type": "تلخيص عربي لصفحة المصدر"
+    }
+  ],
+  "index_file": "index-9d1277d62387af6f76abe43d2c3ebca0bf238f4c766eba01424d7915cafac1ed.faiss"
+}

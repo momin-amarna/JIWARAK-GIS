@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>جِوارك GIS — JIWARAK GIS</title>
+  <link rel="stylesheet" href="/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/leaflet/leaflet.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <img class="brand-mark" src="/static/jiwarak.png" alt="شعار جِوارك GIS" width="52" height="52">
+      <div><h1>جِوارك <bdi dir="ltr">GIS</bdi></h1><p><bdi dir="ltr">JIWARAK GIS</bdi> · اعرف المكان قبل أن تختاره.</p></div>
+    </div>
+    <details class="system-status"><summary id="readiness">جارٍ الفحص</summary><p id="health" role="status">جارٍ فحص الخدمات المحلية</p></details>
+  </header>
+  <main>
+    <section class="conversation" aria-label="المحادثة">
+      <div class="chat-bar"><h2 id="chat-title">المحادثة</h2><a class="map-jump" href="#map-board">الخريطة</a><button type="button" id="reset">محادثة جديدة</button></div>
+      <details id="conversation-menu"><summary>سجل المحادثات</summary>
+        <label class="visually-hidden" for="conversation-list">اختر محادثة</label>
+        <select id="conversation-list"></select>
+        <div class="conversation-actions">
+          <button type="button" id="rename">إعادة التسمية</button>
+          <button type="button" id="delete" class="danger">حذف المحادثة</button>
+        </div>
+      </details>
+      <dialog id="conversation-dialog"><form id="conversation-form">
+        <h3 id="dialog-title"></h3><label id="name-field">اسم المحادثة <input id="conversation-name" maxlength="80"></label>
+        <p id="dialog-message"></p>
+        <div class="conversation-actions"><button type="submit" id="dialog-confirm"></button>
+          <button type="button" id="dialog-cancel">إلغاء</button></div>
+      </form></dialog>
+      <div id="chat" role="log" aria-live="polite"></div>
+      <div id="examples" class="examples" aria-label="أسئلة مقترحة" hidden>
+        <button type="button" data-question="أين تقع بلدة بيرزيت؟">موقع بيرزيت</button>
+        <button type="button" data-question="كم عدد المنشآت الصحية ضمن ١٠٠٠ متر من بيرزيت؟">العدّ ضمن نطاق</button>
+        <button type="button" data-question="كم عدد سكان محافظة رام الله والبيرة في تعداد ٢٠١٧؟">تعداد ٢٠١٧</button>
+      </div>
+      <form id="ask">
+        <label for="question">سؤالك</label>
+        <div class="compose">
+          <textarea id="question" maxlength="500" rows="2" placeholder="مثال: كم عدد المدارس ضمن ١ كم من بيرزيت؟" required></textarea>
+          <button type="submit" id="send">إرسال</button>
+        </div>
+        <p id="pending" role="status"></p>
+      </form>
+    </section>
+    <section class="map-board" id="map-board" aria-label="خريطة محلية">
+      <div class="map-toolbar">
+        <div class="panel-heading">
+          <h2>الخريطة المحلية</h2>
+          <button type="button" id="expand-map" aria-pressed="false">ملء الشاشة</button>
+        </div>
+        <div class="map-actions">
+          <button type="button" data-mode="point" aria-pressed="false">تحديد نقطة</button>
+          <button type="button" data-mode="radius" aria-pressed="false">دائرة</button>
+          <button type="button" data-mode="polygon" aria-pressed="false">رسم مضلع</button>
+          <button type="button" id="finish" hidden>إغلاق المضلع</button>
+          <button type="button" id="undo" hidden>تراجع</button>
+          <button type="button" id="clear">مسح التحديد</button>
+        </div>
+        <div class="map-actions shortcuts" aria-label="الخدمات والتحليلات المختصرة">
+          <button type="button" data-shortcut="nearby" data-category="pharmacy">صيدليات قريبة</button>
+          <button type="button" data-shortcut="nearby" data-category="school">مدارس قريبة</button>
+          <button type="button" data-shortcut="nearby" data-category="healthcare">مرافق صحية</button>
+          <button type="button" data-shortcut="nearby" data-category="restaurant">مطاعم قريبة</button>
+          <button type="button" data-shortcut="nearby" data-category="worship">دور عبادة قريبة</button>
+          <button type="button" data-shortcut="area">مساحة التحديد</button>
+          <button type="button" data-shortcut="road_length">طول الطرق داخل التحديد</button>
+          <button type="button" data-shortcut="abc">تصنيف أ/ب/ج</button>
+        </div>
+        <label id="radius-field" hidden>نصف القطر بالمتر <input type="number" id="radius" value="1000" min="1" max="3000"></label>
+      </div>
+      <div class="map-tools">
+        <details id="advanced"><summary>إعدادات متقدمة</summary>
+          <fieldset><legend>نتائج البحث عن المنشآت</legend>
+            <label><input type="checkbox" id="confirmed-establishments" checked> دمج السجلات المؤكّد أنها لمنشأة واحدة</label>
+            <small>يؤثر الدمج في قوائم المنشآت بدءًا من البحث التالي. أزل العلامة لعرض السجلات الأصلية منفصلة. يقيس العدّ عدد السجلات الأصلية.</small>
+          </fieldset>
+        </details>
+        <details id="batch-controls"><summary>أقرب هدف لكل معلم</summary>
+          <form id="batch-form">
+            <label>المجموعة <select id="batch-source"><option value="">مجموعة البحث السابقة</option></select></label>
+            <label>الهدف <select id="batch-target"></select></label>
+            <label>نصف قطر المجموعة (م) <input id="batch-source-radius" type="number" min="1" max="3000" placeholder="افتراضي"></label>
+            <label>حد البحث عن كل هدف (م) <input id="batch-target-radius" type="number" min="1" max="3000" value="1000" required></label>
+            <button type="submit">عرض أقرب هدف</button>
+          </form>
+        </details>
+        <details id="map-layers"><summary>الطبقات</summary><fieldset>
+          <legend class="visually-hidden">طبقات العرض</legend>
+          <label><input type="checkbox" value="boundary" checked> حد المحافظة الاستكشافي</label>
+          <label><input type="checkbox" value="roads" checked> الطرق</label>
+          <label><input type="checkbox" value="labels" checked> أسماء الأماكن</label>
+          <label><input type="checkbox" value="landuse" checked> استعمالات OSM</label>
+          <label><input type="checkbox" value="abc"> تصنيف أ/ب/ج الاستكشافي</label>
+          <label><input type="checkbox" value="services" checked> الخدمات</label>
+          <label><input type="checkbox" value="buildings" checked> المباني</label>
+          <small>هذه الخيارات تخص العرض على الخريطة.</small>
+        </fieldset></details>
+        <details id="map-legend"><summary>مفتاح الخريطة</summary><ul>
+          <li><i class="key major"></i> طرق رئيسية</li><li><i class="key secondary"></i> طرق ثانوية</li>
+          <li><i class="key local"></i> طرق محلية ومسارات</li><li><i class="key building"></i> مبانٍ (تكبير ١٦)</li>
+          <li><i class="key residential"></i> استعمالات عمرانية مرسومة</li><li><i class="key open"></i> زراعة وغطاء نباتي مرسوم</li>
+          <li><i class="key abc-a"></i> منطقة أ</li><li><i class="key abc-b"></i> منطقة ب</li>
+          <li><i class="key abc-c"></i> منطقة ج · تصنيف OSM الاستكشافي</li>
+          <li><ul id="service-key"></ul></li>
+          <li><i class="key result"></i> نتيجة تحليل</li>
+        </ul></details>
+        <span id="map-detail" role="status"></span>
+      </div>
+      <div id="map" dir="ltr"></div>
+      <footer class="map-footer"><p id="map-status" role="status">اختر أداة تحديد، أو اسأل عن موقع بالاسم.</p><p id="map-source">OpenStreetMap · رام الله والبيرة</p></footer>
+    </section>
+  </main>
+</body>
+</html>
